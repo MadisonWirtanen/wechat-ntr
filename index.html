@@ -42,6 +42,167 @@
 .transfer-meter[data-state=complete]{background:#f8f9f8;border-color:#eef0ed}
 .transfer-meter[data-state=complete] .transfer-value{color:#526858}
 @media(max-width:360px){.transfer-meter{gap:7px;padding:9px 8px}.transfer-meter .transfer-stat+.transfer-stat{padding-left:8px}.transfer-meter .transfer-value{font-size:16px}.transfer-meter .transfer-unit{font-size:9px}.transfer-meter .transfer-time{font-size:12px}}
+
+
+/* V2 visual direction: a focused, lightweight temporary room with WeChat cues. */
+:root{
+ --green:#07c160;--green-dark:#079b4d;--wechat-bg:#f5f6f5;--ink:#202520;
+ --muted:#89918b;--line:#e8ebe8;--panel:#fff;--bubble-self:#95ec69;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+html,body{min-height:100%;background:#e9ece9;color:var(--ink)}
+.app{
+ width:min(100%,960px);height:calc(100dvh - 56px);min-height:420px;
+ margin:28px auto;background:var(--wechat-bg);border:1px solid #e3e7e3;
+ border-radius:14px;overflow:hidden;position:relative;
+ box-shadow:0 18px 65px #27372b16;
+}
+.join{
+ background:radial-gradient(ellipse at 50% 35%,#fff 0%,#f8faf8 58%,#eff3ef 100%);
+ align-items:center;justify-content:center;padding:32px 22px;
+}
+.join-card{
+ max-width:420px;padding:42px 42px 34px;background:#fff;border:1px solid #edf0ed;
+ border-radius:18px;box-shadow:0 16px 48px #263b2d0d;
+}
+.logo{width:60px;height:60px;border-radius:17px;margin:0 auto 25px;box-shadow:0 7px 18px #07c1602b}
+.logo svg{width:36px;height:36px}
+h1{text-align:center;font-size:25px;letter-spacing:.4px;margin-bottom:10px}
+.intro{text-align:center;font-size:13px;line-height:1.9;margin:0 0 34px;color:#87918a}
+.label{font-size:13px;color:#626d65;margin-bottom:9px}
+.nickname{padding:13px 2px;font-size:16px;border-bottom-color:#e6ebe6}
+.nickname:focus{border-color:var(--green)}
+.join .primary{height:46px;margin-top:23px;border-radius:7px;box-shadow:0 5px 13px #07c16024;transition:background .15s,transform .15s}
+.join .primary:hover{background:var(--green-dark);transform:translateY(-1px)}
+.footnote{margin-top:27px;font-size:11px;color:#a0a8a1}
+.chat{background:#f5f6f5}
+.header{
+ min-height:72px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);gap:13px;
+}
+.icon{width:40px;height:40px;border-radius:9px;color:#59645c}
+.icon:hover{background:#f1f4f1}
+.icon svg{width:21px;height:21px}
+.heading h2{font-size:16px;font-weight:650;letter-spacing:.1px;margin:0 0 5px}
+.status{font-size:11px;color:#7e8980;gap:6px}
+.status .dot{width:7px;height:7px}
+.status[data-state=ready]{color:#348357}
+.room-caption{font-size:10px;color:#a0a8a1;margin-top:3px;letter-spacing:.1px}
+.banner{padding:9px 20px;background:#fff8e9;color:#92723c;border-bottom:1px solid #f3ead6}
+.info{
+ padding:17px 22px;background:#fff;border-bottom:1px solid var(--line);
+ box-shadow:0 5px 14px #23332308;max-height:44dvh;
+}
+.info-heading{color:#334338}
+.info-grid{gap:15px 26px}
+.info-grid section{padding:10px 12px;background:#f8faf8;border:1px solid #edf1ed;border-radius:8px}
+.info-grid h3{font-size:11px}
+.info-grid p{font-size:11px;line-height:1.75}
+.info .info-footer{border-top-color:#edf0ed}
+.history{background:#f5f6f5}
+.messages{
+ max-width:900px;margin:0 auto;padding:25px 34px 30px;
+ scrollbar-color:#d1d8d2 transparent;
+}
+.empty{padding:65px 16px;color:#a1aaa2;font-size:13px}
+.system{
+ width:max-content;max-width:min(90%,480px);margin:19px auto;padding:4px 12px;
+ border-radius:5px;background:#e9ece9;color:#8b958d;font-size:11px;line-height:1.7;
+}
+.message{gap:11px;margin:23px 0;align-items:flex-start}
+.avatar{
+ width:39px;height:39px;border-radius:6px;font-size:15px;
+ box-shadow:0 1px 2px #1d2b1d12;
+}
+.message-body{max-width:min(76%,660px)}
+.name{font-size:11px;color:#8b948d;margin:0 0 7px}
+.bubble{
+ border-radius:4px;padding:9px 13px;background:#fff;color:#252a25;
+ font-size:15px;line-height:1.7;box-shadow:0 1px 1px #25352508;
+}
+.bubble:before{top:13px}
+.self .bubble{background:var(--bubble-self)}
+.self .bubble:before{border-left-color:var(--bubble-self)}
+.time{font-size:10px;color:#a5aca6;margin-top:6px}
+.message-tools{
+ min-height:23px;margin-top:6px;opacity:0;transition:opacity .15s ease;
+}
+.copy-message{
+ border:1px solid #e6ebe6;background:#ffffffed;color:#738078;border-radius:5px;
+ padding:4px 8px;font-size:11px;box-shadow:0 1px 3px #26352608;
+}
+.copy-message:hover{background:#f3faf5;color:#16824a;border-color:#b9d9c4}
+.message:hover .message-tools,.message:focus-within .message-tools{opacity:1}
+.copy-toast{
+ bottom:104px;padding:9px 15px;border-radius:7px;background:#27352c;color:#fff;
+ font-size:12px;box-shadow:0 5px 22px #18251b30;
+}
+.composer-wrap{
+ padding:13px 20px max(13px,env(safe-area-inset-bottom));background:#fff;
+ border-top:1px solid var(--line);
+}
+.composer{max-width:900px;margin:0 auto;gap:10px;align-items:flex-end}
+.composer textarea{
+ min-height:44px;padding:10px 13px;border:1px solid #edf0ed;border-radius:7px;
+ background:#f6f8f6;font-size:15px;line-height:23px;color:#202720;
+ transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.composer textarea:focus{
+ background:#fff;border-color:#b9ddc5;box-shadow:0 0 0 3px #07c16012;outline:none;
+}
+.attach{
+ width:40px;height:42px;border:1px solid #e8ece8;border-radius:7px;
+ color:#718077;background:#f8faf8;font-size:25px;line-height:1;
+}
+.attach:hover{background:#eff8f1;color:#16834a}
+.send{
+ height:42px;min-width:72px;padding:0 19px;border-radius:7px;font-size:13px;
+ transition:background .15s,box-shadow .15s;
+}
+.send:not(:disabled):hover{background:var(--green-dark);box-shadow:0 4px 12px #07c16026}
+.compose-note{max-width:900px;margin:8px auto 0;color:#a0a8a1;font-size:10px}
+.compose-error{max-width:900px;margin:0 auto 8px}
+.file-card{border:1px solid #e6ebe5;border-radius:9px;box-shadow:0 2px 7px #21352105}
+.file-title{font-size:13px}
+.unread{right:24px;bottom:18px;background:#fff;color:#16824a;border:1px solid #e4ece5;box-shadow:0 5px 20px #23332312}
+@media(hover:none){.message-tools{opacity:1}}
+@media(min-width:780px){
+ .messages{padding-left:42px;padding-right:42px}
+}
+@media(max-width:640px){
+ .app{width:100%;height:100dvh;min-height:0;margin:0;border:0;border-radius:0;box-shadow:none}
+ .header{min-height:62px;padding:8px 10px;gap:8px}
+ .messages{padding:17px 14px 24px}
+ .message{gap:9px;margin:19px 0}
+ .avatar{width:36px;height:36px}
+ .message-body{max-width:calc(100% - 50px)}
+ .bubble{font-size:15px;padding:9px 11px}
+ .composer-wrap{padding:9px 10px max(9px,env(safe-area-inset-bottom))}
+ .composer{gap:7px}
+ .attach{width:36px;height:42px}
+ .send{min-width:60px;padding:0 13px}
+ .compose-note{font-size:10px}
+ .join-card{padding:34px 26px 28px;border-radius:15px}
+ .info{padding:14px}
+ .info-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .info-grid section{padding:9px}
+ .info-grid p{font-size:10px}
+}
+@media(max-width:380px){
+ .info-grid{grid-template-columns:1fr}
+ .keyboard-hint{display:none}
+ .compose-note{font-size:9px}
+}
+@media(max-height:560px){
+ .join-card{padding-top:22px;padding-bottom:18px}
+ .logo{width:48px;height:48px;margin-bottom:12px}
+ .logo svg{width:30px;height:30px}
+ .intro{margin-bottom:18px}
+ .footnote{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -63,7 +224,7 @@
  <section id="chatScreen" class="chat" hidden aria-label="聊天界面">
   <header class="header">
    <button id="leaveButton" class="icon" aria-label="退出聊天室"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 5-7 7 7 7"/></svg></button>
-   <div class="heading"><h2>临时聊天室</h2><div id="status" class="status" data-state="connecting" role="status"><span class="dot" aria-hidden="true"></span><span id="statusText">正在连接…</span></div></div>
+   <div class="heading"><h2>临时聊天室</h2><div id="status" class="status" data-state="connecting" role="status"><span class="dot" aria-hidden="true"></span><span id="statusText">正在连接…</span></div><div class="room-caption">无需注册 · 即时交流 · 退出后清空本页记录</div></div>
    <button id="infoButton" class="icon" aria-label="聊天室说明" aria-expanded="false" aria-controls="roomInfo"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
   </header>
   <aside id="roomInfo" class="info" hidden>
@@ -81,6 +242,7 @@
   <div class="composer-wrap"><p id="sendError" class="compose-error" role="status" hidden></p><form id="messageForm" class="composer"><button id="attachButton" type="button" class="attach" aria-label="添加图片或文件" title="发送图片或文件" disabled>＋</button><input id="fileInput" type="file" hidden><label for="messageInput" class="sr-only">消息内容</label><textarea id="messageInput" rows="1" maxlength="2000" placeholder="发送消息…" aria-describedby="composeNote"></textarea><button id="sendButton" class="primary send" type="submit" disabled>发送</button></form><p id="composeNote" class="compose-note"><span>附件建议 ≤ 5 MiB · 支持更大文件</span><span class="keyboard-hint">Enter 发送 · Shift + Enter 换行</span></p></div>
  </section>
 </main>
+<div id="copyToast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <dialog id="preview" aria-label="原图预览"><img id="previewImage" alt="原图"><button id="previewClose" class="primary" type="button">关闭预览</button></dialog>
 <noscript>请启用 JavaScript 后使用聊天室。</noscript>
 <!--
@@ -120,7 +282,7 @@ SOFTWARE.
 (() => {
  'use strict';
  const $ = id => document.getElementById(id);
- const ui = Object.fromEntries(['joinScreen','chatScreen','joinForm','nickname','joinButton','joinError','leaveButton','infoButton','roomInfo','myName','roomTime','status','statusText','banner','bannerText','retryButton','messages','empty','unread','messageForm','messageInput','sendButton','sendError'].map(id => [id,$(id)]));
+ const ui = Object.fromEntries(['joinScreen','chatScreen','joinForm','nickname','joinButton','joinError','leaveButton','infoButton','roomInfo','myName','roomTime','status','statusText','banner','bannerText','retryButton','messages','empty','unread','messageForm','messageInput','sendButton','sendError','copyToast'].map(id => [id,$(id)]));
  const BROKER = 'wss://broker.emqx.io:8084/mqtt';
  const CDN = ['https://cdn.jsdelivr.net/npm/mqtt@5.10.4/dist/mqtt.min.js','https://unpkg.com/mqtt@5.10.4/dist/mqtt.min.js'];
  let session = null, loading = false, composing = false, compositionEnded = -Infinity, unread = 0;
@@ -175,8 +337,34 @@ SOFTWARE.
   const avatar=element('div','avatar',Array.from(msg.nickname)[0]||'聊');avatar.setAttribute('aria-hidden','true');
   const colors=['#789c8d','#7c93b5','#b4987e','#9d8aac','#739fa3'];let hash=0;for(const c of msg.nickname)hash=(hash*31+c.codePointAt(0))>>>0;
   avatar.style.background=own?'#58ac76':colors[hash%colors.length];
-  const body=element('div','message-body');body.append(element('div','name',own?`${msg.nickname}（我）`:msg.nickname),element('div','bubble',msg.content));
-  const time=element('div','time',new Date(msg.timestamp).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false}));body.append(time);row.append(avatar,body);append(row,true);
+  const body=element('div','message-body');
+  body.append(element('div','name',own?msg.nickname+'（我）':msg.nickname));
+  body.append(element('div','bubble',msg.content));
+  const tools=element('div','message-tools');
+  const copy=element('button','copy-message');
+  copy.type='button';copy.setAttribute('aria-label','复制这条消息');copy.title='复制消息内容';
+  copy.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>复制</span>';
+  copy.addEventListener('click',()=>copyMessage(msg.content,copy));
+  tools.append(copy);body.append(tools);
+  const time=element('div','time',new Date(msg.timestamp).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false}));
+  body.append(time);row.append(avatar,body);append(row,true);
+ }
+ let copyToastTimer=null;
+ async function copyMessage(content,button){
+  try{
+   if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(content);}
+   else{
+    const field=document.createElement('textarea');field.value=content;field.setAttribute('readonly','');
+    field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();
+    const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('copy unavailable');
+   }
+   const label=button.querySelector('span');if(label){label.textContent='已复制';setTimeout(()=>{if(label.isConnected)label.textContent='复制';},1400);}
+   showCopyToast('消息已复制');
+  }catch(_){showCopyToast('复制失败，请长按消息手动复制');}
+ }
+ function showCopyToast(message){
+  ui.copyToast.textContent=message;ui.copyToast.hidden=false;clearTimeout(copyToastTimer);
+  copyToastTimer=setTimeout(()=>{ui.copyToast.hidden=true;},1600);
  }
  function receive(s,topic,payload,packet) {
   if(session!==s)return;
