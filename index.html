@@ -436,6 +436,149 @@ body{margin:0}
   .message-tools{transition:none}
 }
 
+
+/* V4: restore main-branch join screen and give desktop chat a calmer reading width. */
+html,body{background:#e9ece9}
+.join{
+  height:100%;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  padding:56px 28px max(24px,env(safe-area-inset-bottom));
+  background:#f7f7f7;
+}
+.join-card{
+  width:100%;
+  max-width:360px;
+  margin:auto;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.logo{
+  width:72px;
+  height:72px;
+  margin:0 0 30px;
+  background:var(--green);
+  border-radius:20px;
+  color:#fff;
+  box-shadow:none;
+}
+.logo svg{width:43px;height:43px}
+h1{
+  text-align:left;
+  font-size:28px;
+  letter-spacing:1px;
+  margin:0 0 12px;
+  font-weight:650;
+}
+.intro{
+  display:block;
+  color:var(--muted);
+  text-align:left;
+  font-size:14px;
+  line-height:1.9;
+  margin:0 0 44px;
+}
+.label{font-size:14px;color:inherit;display:block;margin-bottom:12px}
+.nickname{
+  width:100%;
+  padding:15px 0;
+  border:0;
+  border-bottom:1px solid #d9d9d9;
+  background:transparent;
+  border-radius:0;
+  font-size:17px;
+}
+.nickname:focus{border-color:var(--green)}
+.join .primary{
+  width:100%;
+  height:auto;
+  margin-top:28px;
+  border-radius:7px;
+  box-shadow:none;
+  transition:none;
+}
+.join .primary:hover{background:var(--green)}
+.footnote{
+  display:block;
+  color:#999;
+  text-align:center;
+  font-size:12px;
+  line-height:1.8;
+  margin:40px 0 0;
+}
+.app{
+  width:min(100%,1024px);
+  max-width:1024px;
+  height:100dvh;
+  margin:0 auto;
+  border:0;
+  border-left:1px solid #e2e7e2;
+  border-right:1px solid #e2e7e2;
+  border-radius:0;
+  box-shadow:none;
+}
+.messages{
+  width:100%;
+  max-width:880px;
+  padding:22px clamp(24px,3.8vw,40px) 26px;
+}
+.composer-wrap{padding-left:24px;padding-right:24px}
+.composer,.compose-note,.compose-error{max-width:880px}
+.header{padding-left:22px;padding-right:22px}
+@media(min-width:1120px){
+  .app{border-left:1px solid #e2e7e2;border-right:1px solid #e2e7e2}
+}
+@media(max-width:640px){
+  .app{
+    width:100%;
+    max-width:none;
+    height:100dvh;
+    min-height:0;
+    margin:0;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .join{
+    align-items:stretch;
+    justify-content:flex-start;
+    padding:56px 28px max(24px,env(safe-area-inset-bottom));
+    background:#f7f7f7;
+  }
+  .join-card{max-width:360px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+  .logo{width:72px;height:72px;margin:0 0 30px}
+  .logo svg{width:43px;height:43px}
+  h1{text-align:left;font-size:28px;letter-spacing:1px;margin:0 0 12px}
+  .intro{text-align:left;font-size:14px;line-height:1.9;margin:0 0 44px}
+  .footnote{margin:40px 0 0}
+  .header{min-height:62px;padding:7px 10px;gap:8px}
+  .messages{max-width:none;padding:16px 13px 22px}
+  .composer-wrap{padding:9px 10px max(9px,env(safe-area-inset-bottom))}
+  .composer{max-width:none;gap:7px}
+  .compose-note,.compose-error{max-width:none}
+  .info{padding:14px}
+}
+@media(max-height:560px){
+  .join-card{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+  .logo{width:72px;height:72px;margin:0 0 30px}
+  .logo svg{width:43px;height:43px}
+  .intro{margin-bottom:44px}
+  .footnote{margin-top:40px}
+}
+@media(max-height:540px){
+  .join{padding-top:24px}
+  .logo{margin-bottom:16px}
+  .intro{margin-bottom:20px}
+  .footnote{margin-top:20px}
+  .compose-note{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -444,12 +587,14 @@ body{margin:0}
   <div class="join-card">
    <div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M39 22c0 9-8 15-18 15l-9 5 1-9C8 30 6 26 6 22 6 13 13 7 23 7s16 6 16 15Z" fill="currentColor"/><circle cx="17" cy="21" r="2" fill="#07c160"/><circle cx="28" cy="21" r="2" fill="#07c160"/></svg></div>
    <h1 id="welcomeTitle">临时聊天室</h1>
+   <p class="intro">轻松聊聊，即刻分享。<br>无需注册 · 文字与原文件传输</p>
    <form id="joinForm">
     <label class="label" for="nickname">你的昵称</label>
     <input class="nickname" id="nickname" placeholder="输入你的昵称" maxlength="16" autocomplete="nickname" required aria-describedby="joinError">
     <button id="joinButton" class="primary" type="submit">进入聊天室</button>
     <p id="joinError" class="join-error" role="status" aria-live="polite"></p>
    </form>
+   <p class="footnote">仅保留本次会话，退出清空本页记录。</p>
   </div>
  </section>
  <section id="chatScreen" class="chat" hidden aria-label="聊天界面">
