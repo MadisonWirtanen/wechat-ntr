@@ -579,6 +579,60 @@ h1{
   .compose-note{display:none}
 }
 
+
+/* V5: smaller rounded desktop window and invisible, still-scrollable message scrollbar. */
+html,body{
+  width:100%;
+  height:100%;
+  min-height:0;
+  overflow:hidden;
+  background:#e9ece9;
+}
+.app{
+  width:min(calc(100% - 40px),880px);
+  max-width:880px;
+  height:calc(100dvh - 40px);
+  min-height:420px;
+  margin:20px auto;
+  border:1px solid #e1e6e1;
+  border-radius:12px;
+  box-shadow:none;
+  overflow:hidden;
+  background:var(--canvas);
+}
+.chat{min-height:0;border-radius:inherit;overflow:hidden}
+.messages{
+  max-width:780px;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.messages::-webkit-scrollbar{width:0;height:0;display:none}
+.composer-wrap{padding-left:20px;padding-right:20px}
+.composer,.compose-note,.compose-error{max-width:780px}
+.header{padding-left:20px;padding-right:20px}
+@media(max-width:640px){
+  html,body{height:100%;overflow:hidden}
+  .app{
+    width:100%;
+    max-width:none;
+    height:100dvh;
+    min-height:0;
+    margin:0;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .chat{border-radius:0}
+  .messages{max-width:none;scrollbar-width:none}
+  .messages::-webkit-scrollbar{display:none}
+  .composer-wrap{padding-left:10px;padding-right:10px}
+  .composer,.compose-note,.compose-error{max-width:none}
+  .header{padding-left:10px;padding-right:10px}
+}
+@media(max-height:460px) and (min-width:641px){
+  .app{height:calc(100dvh - 20px);min-height:0;margin:10px auto}
+}
+
 </style>
 </head>
 <body>
@@ -731,13 +785,27 @@ SOFTWARE.
  let copyToastTimer=null;
  async function copyMessage(content,button){
   try{
-   if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(content);}
-   else{
-    const field=document.createElement('textarea');field.value=content;field.setAttribute('readonly','');
-    field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();
-    const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('copy unavailable');
+   if(navigator.clipboard?.writeText){
+    await navigator.clipboard.writeText(content);
+   }else{
+    const field=document.createElement('textarea');
+    field.value=content;
+    field.setAttribute('readonly','');
+    field.setAttribute('aria-hidden','true');
+    field.tabIndex=-1;
+    field.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;padding:0;margin:0;border:0;opacity:0;overflow:hidden;pointer-events:none;contain:strict;';
+    let copied=false;
+    try{
+     document.body.append(field);
+     field.focus({preventScroll:true});
+     field.select();
+     copied=document.execCommand('copy');
+    }finally{
+     field.remove();
+     button.focus({preventScroll:true});
+    }
+    if(!copied)throw new Error('copy unavailable');
    }
-   const label=button.querySelector('span');if(label){label.textContent='已复制';setTimeout(()=>{if(label.isConnected)label.textContent='复制';},1400);}
    showCopyToast('消息已复制');
   }catch(_){showCopyToast('复制失败，请长按消息手动复制');}
  }
